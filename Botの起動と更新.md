@@ -39,7 +39,7 @@ docker compose up -d --build bot
 
 初回は Bot イメージをビルドして起動します。コードを更新した後も同じコマンドを使うと、イメージを再ビルドして Bot を起動します。リポジトリのルートで実行してください。Docker のビルドコンテキストには `package.json`、各ワークスペースの `package.json`、`pnpm-lock.yaml`、`pnpm-workspace.yaml` が必要です。
 
-現行の Dockerfile は Node.js 24 のイメージ内で Corepack を有効にして pnpm を使い、`pnpm ci --prod -F @threadtracker/discord-bot` で Bot に必要な本番依存関係をインストールします。ホスト側で pnpm を実行したり、依存関係を事前にインストールしたりする必要はありません。
+現行の Dockerfile は Node.js 24 のイメージ内で Corepack を有効にして pnpm を使い、`pnpm ci --prod -F @threadtracker/discord-bot -F @threadtracker/core -F @threadtracker/db` を実行します。Bot 本体に加えて、Bot が利用する `@threadtracker/core` と `@threadtracker/db` も本番依存関係としてインストールします。ホスト側で pnpm を実行したり、依存関係を事前にインストールしたりする必要はありません。
 
 使用例：`.env` の必須値を設定した後、リポジトリのルートでコマンドを実行します。更新後の Bot が起動したか確認するには、次のログ確認に進みます。
 
