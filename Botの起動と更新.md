@@ -21,7 +21,11 @@ ThreadTracker の Discord Bot は Web Worker とは別のプロセスで動か�
 | `APP_URL` | デプロイ済み Web Worker の URL |
 | `BOT_API_TOKEN` | Worker の Bot API に接続するトークン。Worker 側と同じ値を設定します |
 
-`.env.example` を参考に `.env` を作成し、実際のトークンや ID を入力します。トークンは公開しないでください。
+`.env.example` をコピーして `.env` を作成し、実際のトークンや ID を入力します。`APP_URL` には Bot コンテナから到達できる Worker の URL を指定してください。`BOT_API_TOKEN` は Worker 側と同じ値にします。トークンは公開しないでください。
+
+```sh
+cp .env.example .env
+```
 
 ## Bot を起動・更新する
 
@@ -29,7 +33,9 @@ ThreadTracker の Discord Bot は Web Worker とは別のプロセスで動か�
 docker compose up -d --build bot
 ```
 
-初回は Bot イメージをビルドして起動します。コードを更新した後も同じコマンドを使うと、イメージを再ビルドして Bot を起動します。現行の Dockerfile は Node.js 24 のイメージを使い、`pnpm ci --prod -F @threadtracker/discord-bot` で Discord Bot 用の本番依存関係をインストールします。
+初回は Bot イメージをビルドして起動します。コードを更新した後も同じコマンドを使うと、イメージを再ビルドして Bot を起動します。リポジトリのルートで実行してください。Docker のビルドコンテキストには `package.json`、各ワークスペースの `package.json`、`pnpm-lock.yaml`、`pnpm-workspace.yaml` が必要です。
+
+現行の Dockerfile は Node.js 24 のイメージ内で Corepack を有効にして pnpm を使い、`pnpm ci --prod -F @threadtracker/discord-bot` で Bot に必要な本番依存関係をインストールします。ホスト側で pnpm を実行したり、依存関係を事前にインストールしたりする必要はありません。
 
 使用例：`.env` の必須値を設定した後、リポジトリのルートでコマンドを実行します。更新後の Bot が起動したか確認するには、次のログ確認に進みます。
 
