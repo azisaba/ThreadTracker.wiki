@@ -16,12 +16,16 @@ ThreadTracker の Discord Bot は Web Worker とは別のプロセスで動か�
 | 変数 | 用途 |
 | --- | --- |
 | `DISCORD_BOT_TOKEN` | Discord Bot の認証トークン |
-| `DISCORD_GUILD_ID` | Bot が使う内部 Discord サーバー ID |
+| `DISCORD_GUILD_ID` | 内部 Discord サーバー ID。複数ある場合はカンマ区切りで指定します |
 | `DISCORD_EXTERNAL_GUILD_IDS` | Bot の利用を許可する外部サーバー ID。複数ある場合はカンマまたは空白で区切ります |
 | `APP_URL` | デプロイ済み Web Worker の URL |
 | `BOT_API_TOKEN` | Worker の Bot API に接続するトークン。Worker 側と同じ値を設定します |
 
 `.env.example` をコピーして `.env` を作成し、実際のトークンや ID を入力します。`APP_URL` には Bot コンテナから到達できる Worker の URL を指定してください。`BOT_API_TOKEN` は Worker 側と同じ値にします。トークンは公開しないでください。
+
+複数の内部サーバーを使う場合は、Worker と Bot の両方に同じ `DISCORD_GUILD_ID` を設定します。たとえば `DISCORD_GUILD_ID=111111111111111111,222222222222222222` のようにカンマで区切ります。各 ID は Discord サーバー ID（17〜20 桁）にしてください。単一 ID の設定も引き続き使えます。Bot を各内部サーバーに参加させると、スラッシュコマンドが登録されます。
+
+Web と Bot は、設定された全内部サーバーでユーザーの所属とロールを確認します。ユーザーはそのうち少なくとも 1 つに所属していれば利用でき、所属している内部サーバーのロールを合わせてプロジェクトの運用ロールと照合します。同じプロジェクトを複数サーバーから運用する場合は、各サーバーにある運用ロールの ID をプロジェクト設定に登録してください。追加のサーバーでも Bot コマンドを許可する場合は `DISCORD_EXTERNAL_GUILD_IDS` に ID を設定します。
 
 ```sh
 cp .env.example .env
